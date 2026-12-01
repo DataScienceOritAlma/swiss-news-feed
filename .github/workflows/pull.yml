@@ -2,9 +2,9 @@ name: pull headlines
 
 on:
   schedule:
-    # Several runs before 05:00 UTC, because GitHub can start scheduled jobs hours late.
-    - cron: '17 0,2,4 * * *'
-    - cron: '47 3 * * *'
+    # Every 2 hours, around the clock. GitHub can start scheduled jobs 8-10 hours late
+    # (seen daily in youtube-dashboards), so a few night-time runs are not enough.
+    - cron: '23 */2 * * *'
   workflow_dispatch:
   push:
     branches: [main]
