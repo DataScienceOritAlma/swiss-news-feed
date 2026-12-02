@@ -15,6 +15,8 @@ from email.utils import parsedate_to_datetime
 WINDOW = "when:3d"
 QUERIES = [
     "שווייץ", "שוויץ",
+    # Google matches whole words, so Hebrew prefixes need their own forms.
+    "לשווייץ OR בשווייץ OR משווייץ OR ושווייץ OR לשוויץ OR בשוויץ OR משוויץ OR ושוויץ",
     "השווייצרי OR השווייצרית OR שווייצרי OR שווייצרית OR שוויצרי OR שוויצרית",
     "ציריך OR ז'נבה OR באזל OR לוזאן OR לוצרן OR לוגאנו",
     'דאבוס OR אינטרלאקן OR צרמט OR "סנט מוריץ"',
