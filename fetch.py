@@ -9,7 +9,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 WINDOW = "when:3d"
@@ -39,7 +39,29 @@ def fetch(query):
             time.sleep(20 * (attempt + 1))
 
 
+QUIET_FOR = timedelta(hours=6)
+
+
 def main():
+    try:
+        collect()
+    except Exception as e:
+        # A single failed hour (usually Google's 429 rate limit) is normal and the next
+        # hourly run fixes it, so stay quiet. Fail loudly, which emails the repo owner,
+        # only when there has been no good pull for QUIET_FOR.
+        last = None
+        try:
+            with open("feed.json", encoding="utf-8") as f:
+                last = datetime.fromisoformat(json.load(f)["pulled_at"])
+        except Exception:
+            pass
+        if last and datetime.now(timezone.utc) - last < QUIET_FOR:
+            print(f"Pull failed ({e}); last good pull {last.isoformat()}, keeping feed.json")
+            return
+        sys.exit(f"Pull failed ({e}) and no good pull since {last}")
+
+
+def collect():
     found = {}
     for n, query in enumerate(QUERIES):
         if n:
