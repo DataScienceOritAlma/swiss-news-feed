@@ -21,7 +21,7 @@ QUERIES = [
     "ציריך OR ז'נבה OR באזל OR לוזאן OR לוצרן OR לוגאנו",
     'דאבוס OR אינטרלאקן OR צרמט OR "סנט מוריץ"',
 ]
-DROP_SITES = ("vietnam.vn",)
+DROP_SITES = ("vietnam.vn", "dongqiudi")
 
 
 def fetch(query):

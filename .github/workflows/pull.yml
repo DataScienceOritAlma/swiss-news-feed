@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['fetch.py', '.github/workflows/pull.yml']
+    paths: ['fetch.py', 'fetch_countries.py', 'countries.py', '.github/workflows/pull.yml']
 
 permissions:
   contents: write
@@ -20,16 +20,19 @@ concurrency:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Pull headlines
         run: python3 fetch.py
-      - name: Save feed.json
+      - name: Pull country archives
+        continue-on-error: true
+        run: python3 fetch_countries.py
+      - name: Save feed.json and archives
         run: |
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
-          git add feed.json
+          git add feed.json countries
           git diff --cached --quiet || git commit -m "Headlines $(date -u +%FT%H:%MZ)"
           git pull --rebase
           git push
