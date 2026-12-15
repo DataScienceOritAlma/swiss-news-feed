@@ -1,6 +1,13 @@
 {
- "pulled_at": "2026-12-15T04:18:04+00:00",
+ "pulled_at": "2026-12-15T05:18:03+00:00",
  "items": [
+  {
+   "title": "אחרי שמונה משחקים בלבד: אקס מכבי תל אביב על סף פיטורים",
+   "source": "ספורט 1",
+   "site": "https://sport1.maariv.co.il",
+   "date": "2026-12-15T05:00:46+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5jZllxSHY5b2lfSVVSRFp3aXdGeWgwUDhzTGhNaDh5QnlEZzBkVHJERG1BWlY5WGh5THNsSHZJbnEtY3o3a0stY3FweTFnc0d4dUphaHBfdDNYUHZPTVV3cmJHMlRUY0Vx?oc=5"
+  },
   {
    "title": "כוכב חדש בשמי אירופה: SWISS התחדשה היום במטוס הדגל האייקוני הרביעי שלה",
    "source": "PassportNews",
@@ -56,6 +63,13 @@
    "site": "https://tmi.maariv.co.il",
    "date": "2026-12-14T10:48:01+00:00",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yOVJLdXlsVkk5dnRIZXVZak51Z0NoOG5QaFhWM1JkaHRZU2puRS1zbW1zOE5hbGVHOUpOdVZNd0FKUUMtcFRzdnFaMlF3OHNsVDQzODBlblJYM2Z2N0N1Qg?oc=5"
+  },
+  {
+   "title": "בשורה רעה לנהגים בישראל? ענקית הבנקאות צופה זינוק של 11% בנפט",
+   "source": "אייס",
+   "site": "https://www.ice.co.il",
+   "date": "2026-12-14T10:13:16+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95dm5mOVJnUnFRVWxRRENseDZMeVB4LVRwVnA3Smo0VEZHbmZ4cDRCSzU1aEVLUGtja1MyUmdhU0phYzREdFNPNllmQzh1OGFQSlRKOGpLN3JiNW12Ymp3?oc=5"
   },
   {
    "title": "שנה שנייה ברציפות: חברת התעופה שקטפה שוב את התואר העולמי",
@@ -205,13 +219,6 @@
    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE56OTRWRVVSTFNaTkJId1lFOVBicTZXN3Q0cllUMmxLQkVIekk0emQ0VDEweUxJOXYwQ3NwSFE2MldpT3piV19XVDdiYUx5cFNWSVJF?oc=5"
   },
   {
-   "title": "גראסהופרס ציריך vs לוצרן: שעת פתיחה, טלוויזיה, כושר, H2H ופציעות | ליגת העל השווייצרית | All Football",
-   "source": "懂球帝",
-   "site": "https://m.dongqiudi.com",
-   "date": "2026-12-12T08:00:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5vSW9ZZ2NaTDZKU0JuRlhWXzNXbFltX0M0alFwaGt5NG9sY0llZ3VQX3VsbGtTVGIyVW1nNFA4TF8xUHN5cHlNdWc3dVdtVS1VVTd1MVlZVQ?oc=5"
-  },
-  {
    "title": "יאנג בויז ברן vs לוזאן – שידור חי ליגת העל השווייצרית לצפייה ישירה HD | All Football",
    "source": "懂球帝",
    "site": "https://m.dongqiudi.com",
@@ -231,13 +238,6 @@
    "site": "https://m.dongqiudi.com",
    "date": "2026-12-12T06:39:39+00:00",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xc3BGWGlHYXEwR1VJRF8zdmpiTld5dE5Kb1hBNTN1YXZIZmU0RS03ckNweGRIbTA4VHRteThCUTNSOEN3UUxjOEtqbVllUHVINEZ4eTBCdXlodFdOanZOSVB6Y2RtZDBXWVBnbA?oc=5"
-  },
-  {
-   "title": "מניות גוש האירו: האם היתרון על בריטניה ושווייץ יחזור? מאת Investing.com",
-   "source": "Investing.com",
-   "site": "https://il.investing.com",
-   "date": "2026-12-12T05:07:34+00:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNLWNobXVnQl9vcmpQcURqRlN4X1BBU253YWxKWUYyaWdSMVFaS2VuT2NUdU9JNV9pazZOOHU3ZEgxSWtCZmdGLVZkUWRVczc4TlBMNEZKYU1ZcXQ1ZW1MTng0c0dXR0Zyejlqd3FteWI?oc=5"
   }
  ]
 }
