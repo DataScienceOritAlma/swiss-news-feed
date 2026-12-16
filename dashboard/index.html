@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניטור תקשורת לשגרירויות</title>
+<meta name="claude:search" content="דשבורד ניטור תקשורת בעברית: כמה כתבו בישראל על מדינה מסוימת, מתי, באילו כלי תקשורת ועל אילו נושאים. גרף שבועי, שיאי סיקור, נושאים לאורך זמן, השוואה בין מדינות וחיפוש בכל הכותרות. דומה לדוח מעקב תקשורת או media monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#f2f3f5,#22272c);--ink:light-dark(#0d0f11,#eef1f3);--sub:light-dark(#555d65,#a3adb5);
+--line:light-dark(#dde1e5,#363d44);--red:light-dark(#d81f14,#ff4a3d);--bar:light-dark(#22272c,#dfe4e8);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{font-weight:800;font-size:18px}.brand small{font-weight:400;opacity:.75;margin-inline-start:8px;font-size:14px}
+nav{display:flex;gap:6px}
+nav button{font:inherit;font-weight:700;border:2px solid currentColor;background:none;color:inherit;border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer}
+nav button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--panel)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;padding-block:30px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 12px;font-weight:800}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.kpi span{color:var(--sub);font-size:14px}
+.chartbox{background:var(--bg);padding:16px 16px 8px;border:2px solid var(--line)}
+.chartbox h2{font-size:17px;margin:0 0 2px}.chartbox p{margin:0 0 8px;color:var(--sub);font-size:14px}
+svg text{fill:var(--sub);font:13px Heebo,Arial,sans-serif}
+#weekly{width:100%;height:300px;display:block}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:14px;max-width:300px;z-index:9;display:none}
+section{padding-block:34px;border-bottom:2px solid var(--line)}
+section h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 4px;line-height:1.15}
+section .note{color:var(--sub);margin:0 0 18px;font-size:15px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:18px;background:var(--panel);border-radius:0 4px 4px 0}
+.row .f{height:100%;background:var(--bar);border-radius:4px 0 0 4px;border-radius:0 4px 4px 0}
+.row .n{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.row.top .f{background:var(--red)}
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sm div.c{border:2px solid var(--line);padding:10px 12px}
+.sm h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between}
+.sm h3 span{color:var(--sub);font-weight:400}
+.spark{display:flex;align-items:flex-end;gap:2px;height:54px;direction:ltr}
+.spark i{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px}
+.spark i.mx{background:var(--red)}
+.axis{display:flex;justify-content:space-between;color:var(--sub);font-size:12px;direction:ltr;margin-top:3px}
+.peaks{display:grid;gap:12px;counter-reset:p}
+.peak{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;border-inline-start:6px solid var(--red);padding:8px 14px;background:var(--panel)}
+@media(max-width:600px){.peak{grid-template-columns:minmax(0,1fr)}}
+.peak b{font-size:26px;display:block;line-height:1.1}.peak small{color:var(--sub)}
+.peak ul{margin:0;padding-inline-start:18px}.peak li{margin:2px 0}
+.legend{display:flex;gap:18px;font-size:14px;margin-bottom:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+#compare{width:100%;height:260px;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters input,.filters select{font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1 1 240px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--sub);font-weight:500;border-bottom:2px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td.d{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;background:var(--panel);border-radius:4px;padding:1px 6px;margin:1px 2px}
+#more{font:inherit;font-weight:700;margin-top:14px;min-height:44px;padding:8px 18px;border:2px solid var(--red);background:none;color:var(--red);border-radius:8px;cursor:pointer}
+.full{background:var(--ink);color:var(--bg);border:0}
+.full .note{color:inherit;opacity:.8}
+.full ul{columns:2 260px;gap:30px;margin:0;padding-inline-start:20px}.full li{margin-bottom:8px;break-inside:avoid}
+.report{background:var(--panel)}
+.rep{background:var(--bg);border:2px solid var(--line);padding:22px 24px;max-width:860px}
+.rep h3{font-size:22px;margin:0 0 12px;line-height:1.2}
+.rep ul{margin:0 0 16px;padding-inline-start:20px}.rep li{margin-bottom:6px}
+.rep h4{font-size:16px;margin:16px 0 6px}
+.rep ol{margin:0;padding-inline-start:20px;font-size:15px}.rep ol li{margin-bottom:5px}
+.rep ol small{color:var(--sub)}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar2 select{font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;background:var(--red);color:#fff;border-radius:8px;cursor:pointer}
+#copied{color:var(--sub);font-size:14px}
+footer{padding:22px 0 40px;color:var(--sub);font-size:14px}
+.load{padding:60px 20px;text-align:center;color:var(--sub)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em}}
+@media(prefers-reduced-motion:no-preference){.f,.spark i{transition:width .4s,height .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">ניטור תקשורת<small>דשבורד לשגרירויות · גרסת הדגמה</small></div>
+  <nav id="nav" aria-label="בחירת מדינה"></nav>
+</div></header>
+
+<div id="app"><div class="load">טוען נתונים...</div></div>
+<div class="tip" id="tip"></div>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const mName=m=>MONTHS[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const mShort=m=>MONTHS[+m.slice(5,7)-1].slice(0,3)+'׳';
+const dFmt=d=>{const [y,m,dd]=d.split('-');return `${+dd}.${+m}.${y}`};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const tip=$('#tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>tip.style.display='none';
+
+let D=null,items={},cur=null;
+
+const bars=(list,max,topFirst)=>list.map(([k,n],i)=>`<div class="row${topFirst&&i===0?' top':''}"><span>${esc(k)}</span><div class="tr"><div class="f" style="width:${(100*n/max).toFixed(1)}%"></div></div><span class="n">${n}</span></div>`).join('');
+
+function render(key){
+  cur=key;const c=D.countries[key];
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+  const peak=c.peaks[0];
+    const first=c.months[0][0],last=c.months[c.months.length-1][0];
+  $('#app').innerHTML=`
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>${esc(c.name)} בתקשורת הישראלית: ${c.total.toLocaleString('he-IL')} כתבות מאז ${esc(mName(first))}</h1>
+      <p class="lead">שבוע השיא היה ${esc(dFmt(peak.week))}, עם ${peak.n} כתבות, רובן בנושא ${esc(peak.topic)}. הספירה כוללת רק כתבות עם ${esc(c.name)} בכותרת. עוד ${c.body.toLocaleString('he-IL')} כתבות מזכירות אותה רק בגוף הכתבה, והן מופיעות בחיפוש למטה.</p>
+      <div class="kpis">
+        <div class="kpi"><b>${c.total.toLocaleString('he-IL')}</b><span>כתבות בעברית</span></div>
+        <div class="kpi"><b>${c.outlets}</b><span>כלי תקשורת שונים</span></div>
+        <div class="kpi"><b>${(c.total/c.weeks.length).toFixed(1)}</b><span>כתבות בשבוע בממוצע</span></div>
+        <div class="kpi"><b>${pct(c.israel,c.total)}%</b><span>מזכירות את ישראל בכותרת</span></div>
+      </div>
+    </div>
+    <div class="chartbox">
+      <h2>כמה כתבו בכל שבוע</h2>
+      <p>${esc(mName(first))} עד ${esc(mName(last))}. אדום: חמשת שבועות השיא. בחודשים הישנים Google שומר פחות כתבות, ולכן שם המספרים נמוכים מהמציאות.</p>
+      <svg id="weekly" role="img" aria-label="מספר הכתבות בכל שבוע"></svg>
+    </div>
+  </div></div>
+
+
+  <section class="report"><div class="wrap"><h2>דוח חודשי</h2><p class="note">סיכום של חודש אחד, מוכן להעתקה ולשליחה במייל. נבנה אוטומטית מהנתונים.</p>
+    <div class="bar2"><select id="rm" aria-label="חודש"></select><button class="btn" id="rcopy" type="button">העתקת הדוח</button><span id="copied" aria-live="polite"></span></div>
+    <div class="rep" id="rep"></div>
+  </div></section>
+  <section><div class="wrap grid2">
+    <div><h2>על מה כותבים</h2><p class="note">כתבה יכולה להיות ביותר מנושא אחד. הנושאים נקבעים לפי מילים בכותרת.</p>
+      <div class="rows">${bars([...c.topics].filter(t=>t[0]!=='אחר').sort((a,b)=>b[1]-a[1]).concat(c.topics.filter(t=>t[0]==='אחר')),Math.max(...c.topics.map(t=>t[1])),true)}</div></div>
+    <div><h2>איפה כותבים</h2><p class="note">סוג כלי התקשורת, ומתחת חמשת עשר האתרים שכתבו הכי הרבה.</p>
+      <div class="rows">${bars(c.types.filter(t=>t[0]!=='אחר').sort((a,b)=>b[1]-a[1]).concat(c.types.filter(t=>t[0]==='אחר')),Math.max(...c.types.map(t=>t[1])),true)}</div>
+      <div class="rows" style="margin-top:22px">${bars(c.sources,c.sources[0][1],false)}</div></div>
+  </div></section>
+
+  <section><div class="wrap"><h2>נושאים לאורך זמן</h2><p class="note">כמה כתבות בכל נושא בכל חודש. העמודה האדומה היא חודש השיא של אותו נושא.</p>
+    <div class="sm">${c.topics.filter(t=>t[0]!=='אחר').sort((a,b)=>b[1]-a[1]).map(([t,n])=>{
+      const tm=c.topic_month[t]||{};const ms=c.months.map(m=>m[0]);const vals=ms.map(m=>tm[m]||0);const mx=Math.max(...vals,1);const mi=vals.indexOf(mx);
+      return `<div class="c"><h3>${esc(t)}<span>${n}</span></h3><div class="spark">${vals.map((v,i)=>`<i class="${i===mi?'mx':''}" style="height:${(100*v/mx).toFixed(0)}%" title="${esc(mName(ms[i]))}: ${v}"></i>`).join('')}</div><div class="axis"><span>${esc(mShort(ms[0]))}</span><span>${esc(mShort(ms[ms.length-1]))}</span></div></div>`}).join('')}</div>
+  </div></section>
+
+  <section><div class="wrap"><h2>שבועות השיא, ומה הוביל אותם</h2><p class="note">חמשת השבועות עם הכי הרבה כתבות, ודוגמאות לכותרות מאותו שבוע.</p>
+    <div class="peaks">${c.peaks.map(p=>`<div class="peak"><div><b>${p.n} כתבות</b><small>שבוע ${esc(dFmt(p.week))}</small><br><small>${esc(p.topic)}</small></div><ul>${p.examples.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div></section>
+
+  <section><div class="wrap"><h2>השוואה למדינות דומות</h2><p class="note">מכל הכתבות על המדינות האלה בחודש מסוים, איזה חלק עסק בכל מדינה, לעומת החלק הרגיל שלה. 100 הוא חודש רגיל. 200 אומר שהמדינה קיבלה פי שניים מהחלק הרגיל שלה. כך רואים מתי ${esc(c.name)} בלטה יותר מהשכנות, גם כשהגודל שלהן שונה. רק חודשים שהסתיימו.</p>
+    <svg id="compare" role="img" aria-label="השוואת הסיקור החודשי למדינות דומות"></svg>
+    <h3 style="font-size:17px;margin:26px 0 8px">כמה כתבות בחודש, בממוצע</h3>
+    <div class="rows" id="avgrows"></div>
+  </div></section>
+
+  <section><div class="wrap"><h2>כל הכותרות</h2><p class="note">חיפוש בכל הכותרות שנאספו. לחיצה על כותרת פותחת את הכתבה באתר המקורי.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="חיפוש מילה בכותרת" aria-label="חיפוש">
+      <select id="ft" aria-label="נושא"><option value="">כל הנושאים</option>${c.topics.map(t=>`<option>${esc(t[0])}</option>`).join('')}</select>
+      <select id="fs" aria-label="כלי תקשורת"><option value="">כל כלי התקשורת</option>${c.sources.map(s=>`<option>${esc(s[0])}</option>`).join('')}</select>
+      <select id="fh" aria-label="אזכור"><option value="">כל האזכורים</option><option value="1" selected>המדינה בכותרת</option><option value="0">אזכור בגוף הכתבה</option></select>
+    </div>
+    <div id="count" class="note"></div>
+    <table class="stack"><thead><tr><th>תאריך</th><th>כותרת</th><th>כלי תקשורת</th><th>נושא</th></tr></thead><tbody id="tb"></tbody></table>
+    <button id="more" type="button">עוד 50 כותרות</button>
+  </div></section>
+
+  <section class="full"><div class="wrap"><h2>מה יהיה בגרסה המלאה</h2><p class="note">הדגמה זו בנויה מכותרות אמיתיות. אלה דברים שעוד לא קיימים בה:</p>
+    <ul>
+      <li>טון הסיקור: חיובי, ניטרלי או שלילי, לכל כתבה ולאורך זמן.</li>
+      <li>אנשים, חברות ומקומות שמוזכרים הכי הרבה.</li>
+      <li>התראה ביום שיש קפיצה חריגה בסיקור.</li>
+            <li>היסטוריה מלאה יותר, מארכיונים של כלי התקשורת.</li>
+      <li>ניטור של שמות שהשגרירות בוחרת: השגריר, אירועים, חברות מהמדינה.</li>
+    </ul>
+  </div></section>`;
+  drawWeekly();drawCompare();setupTable();setupReport();
+  const ro=new ResizeObserver(()=>{drawWeekly();drawCompare()});ro.observe($('#weekly'));
+}
+
+function drawWeekly(){
+  const svg=$('#weekly');if(!svg)return;const c=D.countries[cur];
+  const W=svg.clientWidth,H=svg.clientHeight,pl=34,pr=8,pt=10,pb=26;
+  const wk=c.weeks,mx=Math.max(...wk.map(w=>w[1]));
+  const top=new Set(c.peaks.map(p=>p.week));
+  const bw=(W-pl-pr)/wk.length;const y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const step=mx>60?20:mx>25?10:5;let g='';
+  for(let v=0;v<=mx;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  // LTR time axis: oldest on the left, as in most charts; month labels at first week of each month
+  let lab='',lastM='';
+  wk.forEach(([w],i)=>{const m=w.slice(0,7);if(m!==lastM){lastM=m;if(i===0||+m.slice(5,7)%2===1||wk.length<30)lab+=`<text x="${pl+i*bw}" y="${H-6}" text-anchor="start">${mShort(m)}</text>`}});
+  const b=wk.map(([w,n],i)=>`<rect data-i="${i}" x="${pl+i*bw+1}" y="${y(n)}" width="${Math.max(bw-2,1)}" height="${H-pb-y(n)}" rx="${Math.min(3,bw/3)}" fill="${top.has(w)?'var(--red)':'var(--bar)'}"/>`).join('');
+  const hit=wk.map((w,i)=>`<rect class="hit" data-i="${i}" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('direction','ltr');
+  svg.innerHTML=g+b+lab+hit;
+  svg.querySelectorAll('.hit').forEach(r=>{r.onmousemove=e=>{const [w,n]=wk[+r.dataset.i];showTip(e,`שבוע ${esc(dFmt(w))}<br><b>${n} כתבות</b>`)};r.onmouseleave=hideTip});
+}
+
+function drawCompare(){
+  const svg=$('#compare');if(!svg)return;
+  const keys=D.countries[cur].compare.filter(k=>D.compare[k]&&D.compare[k].months.length);
+  const W=svg.clientWidth,H=svg.clientHeight,pl=40,pr=78,pt=12,pb=26;
+  const months=[...new Set(keys.flatMap(k=>D.compare[k].months.map(m=>m[0])))].sort();
+  const raw=keys.map(k=>{const o=Object.fromEntries(D.compare[k].months);return months.map(m=>o[m]||0)});
+  const avg=raw.map(s=>s.reduce((a,b)=>a+b,0)/Math.max(s.length,1));
+  // share of the group's coverage that month, against the country's usual share.
+  // Google keeps fewer old stories for every country alike, so the share cancels that out.
+  const colSum=months.map((m,j)=>raw.reduce((a,s)=>a+s[j],0));
+  const all=colSum.reduce((a,b)=>a+b,0);
+  const usual=raw.map(s=>s.reduce((a,b)=>a+b,0)/Math.max(all,1));
+  const idx=raw.map((s,i)=>s.map((v,j)=>colSum[j]&&usual[i]?Math.round(100*(v/colSum[j])/usual[i]):0));
+  const mx=Math.max(...idx.flat(),200);
+  const x=i=>pl+(W-pl-pr)*(months.length<2?0:i/(months.length-1));const y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let g='';
+  for(let v=0;v<=mx;v+=100)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v===100?2:1}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  months.forEach((m,i)=>{if(months.length<8||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${mShort(m)}</text>`});
+  // end labels, pushed apart so they never overlap
+  const lab=keys.map((k,i)=>({i,y:y(idx[i][idx[i].length-1])+4})).sort((a,b)=>a.y-b.y);
+  for(let j=1;j<lab.length;j++)if(lab[j].y-lab[j-1].y<15)lab[j].y=lab[j-1].y+15;
+  const ly={};lab.forEach(o=>ly[o.i]=o.y);
+  const order=keys.map((k,i)=>i).sort((a,b)=>(a===0)-(b===0)); // own country drawn last, on top
+  const lines=order.map(i=>{const own=i===0,col=own?'var(--red)':'var(--sub)';
+    return `<polyline fill="none" stroke="${col}" stroke-width="${own?3:1.5}" stroke-linejoin="round" opacity="${own?1:.8}" points="${idx[i].map((v,j)=>x(j)+','+y(v)).join(' ')}"/>`+
+    (own?idx[i].map((v,j)=>`<circle cx="${x(j)}" cy="${y(v)}" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`).join(''):'')+
+    `<text x="${x(months.length-1)+8}" y="${ly[i]}" style="fill:${own?'var(--ink)':'var(--sub)'};font-weight:${own?800:500}">${esc(D.compare[keys[i]].name)}</text>`}).join('');
+  const cw=(W-pl-pr)/Math.max(months.length-1,1);
+  const hit=months.map((m,i)=>`<rect class="hit" data-i="${i}" x="${x(i)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('direction','ltr');
+  svg.innerHTML=g+lines+hit;
+  svg.querySelectorAll('.hit').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i;showTip(e,`<b>${esc(mName(months[i]))}</b><br>`+keys.map((k,si)=>`${esc(D.compare[k].name)}: ${raw[si][i]} כתבות (${idx[si][i]})`).join('<br>'))};r.onmouseleave=hideTip});
+  const ar=keys.map((k,i)=>[D.compare[k].name,Math.round(avg[i])]).sort((a,b)=>b[1]-a[1]);
+  const own=D.compare[keys[0]].name;
+  $('#avgrows').innerHTML=ar.map(([n,v])=>`<div class="row${n===own?' top':''}"><span>${esc(n)}</span><div class="tr"><div class="f" style="width:${(100*v/Math.max(ar[0][1],1)).toFixed(1)}%"></div></div><span class="n">${v}</span></div>`).join('');
+}
+
+let shown=50;
+function setupTable(){
+  shown=50;
+  const go=()=>{shown=50;fill()};
+  ['#q','#ft','#fs','#fh'].forEach(s=>$(s).addEventListener('input',go));
+  $('#more').onclick=()=>{shown+=50;fill()};
+  fill();
+}
+function fill(){
+  const q=$('#q').value.trim(),ft=$('#ft').value,fs=$('#fs').value,fh=$('#fh').value;
+  const L=(items[cur]||[]).filter(it=>(!q||it.t.includes(q))&&(!ft||it.tp.includes(ft))&&(!fs||it.s===fs)&&(!fh||String(+it.h)===fh));
+  $('#count').textContent=`${L.length.toLocaleString('he-IL')} כותרות`;
+  $('#tb').innerHTML=L.slice(0,shown).map(it=>{
+    const href=/^https:\/\//.test(it.l)?it.l:'#';
+    return `<tr><td class="d">${esc(dFmt(it.d))}</td><td><a href="${esc(href)}" target="_blank" rel="noopener">${esc(it.t)}</a></td><td>${esc(it.s)}</td><td>${it.tp.map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</td></tr>`}).join('');
+  $('#more').style.display=L.length>shown?'':'none';
+}
+
+
+// ---- monthly report: plain sentences from the same data, so every number can be checked above
+function shareIndex(key,month){
+  const keys=D.countries[key].compare.filter(k=>D.compare[k]);
+  const cnt=k=>Object.fromEntries(D.compare[k].months);
+  const tot=k=>D.compare[k].months.reduce((a,m)=>a+m[1],0);
+  const all=keys.reduce((a,k)=>a+tot(k),0),col=keys.reduce((a,k)=>a+(cnt(k)[month]||0),0);
+  if(!all||!col||!tot(key))return null;
+  return ((cnt(key)[month]||0)/col)/(tot(key)/all);
+}
+function buildReport(key,month){
+  const c=D.countries[key],L=(items[key]||[]).filter(it=>it.h&&it.d.startsWith(month));
+  const ms=c.months.map(m=>m[0]),i=ms.indexOf(month),prev=i>0?ms[i-1]:null;
+  const prevN=prev?(items[key]||[]).filter(it=>it.h&&it.d.startsWith(prev)).length:null;
+  const name=c.name,mn=mName(month),srcs=new Set(L.map(it=>it.s));
+  const top=(arr,n)=>Object.entries(arr.reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,n);
+  const tps=top(L.flatMap(it=>it.tp).filter(t=>t!=='אחר'),3),so=top(L.map(it=>it.s),3);
+  const lines=[];
+  let first=`ב${mn} התפרסמו ${L.length} כתבות עם ${name} בכותרת, ב-${srcs.size} כלי תקשורת.`;
+  if(prevN){const d=Math.round(100*(L.length-prevN)/prevN);first+=d>0?` זו עלייה של ${d}% לעומת ${mName(prev)} (${prevN} כתבות).`:d<0?` זו ירידה של ${-d}% לעומת ${mName(prev)} (${prevN} כתבות).`:` בדיוק כמו ב${mName(prev)}.`}
+  lines.push(first);
+  if(tps.length)lines.push('הנושאים המובילים: '+tps.map(([t,n])=>`${t} (${n})`).join(', ')+'.');
+  if(so.length)lines.push('כלי התקשורת שכתבו הכי הרבה: '+so.map(([t,n])=>`${t} (${n})`).join(', ')+'.');
+  const wk=top(L.map(it=>{const d=new Date(it.d+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}),1)[0];
+  if(wk)lines.push(`השבוע הבולט: השבוע שהתחיל ב-${dFmt(wk[0])}, עם ${wk[1]} כתבות.`);
+  const il=L.filter(it=>it.il).length;
+  if(il)lines.push(`${il} כתבות הזכירו את ישראל בכותרת.`);
+  const si=shareIndex(key,month);
+  if(si){const others=c.compare.slice(1).map(k=>D.compare[k]&&D.compare[k].name).filter(Boolean).join(', ');
+    lines.push(si>=1.15?`לעומת ${others}, ${name} קיבלה החודש פי ${si.toFixed(1)} מהחלק הרגיל שלה בסיקור.`:si<=0.85?`לעומת ${others}, ${name} קיבלה החודש פחות מהרגיל: ${Math.round(si*100)}% מהחלק הרגיל שלה בסיקור.`:`לעומת ${others}, ${name} קיבלה החודש את החלק הרגיל שלה בסיקור.`)}
+  const tset=new Set(tps.map(t=>t[0]));
+  const picks=[],seen=new Set();
+  for(const t of tset)for(const it of L)if(it.tp.includes(t)&&!seen.has(it.l)&&picks.filter(p=>p.tp.includes(t)).length<3){picks.push(it);seen.add(it.l)}
+  for(const it of L)if(picks.length<8&&!seen.has(it.l)){picks.push(it);seen.add(it.l)}
+  picks.sort((a,b)=>a.d<b.d?-1:1);
+  return {title:`${name} בתקשורת הישראלית: דוח ${mn}`,lines,picks:picks.slice(0,8)};
+}
+function setupReport(){
+  const c=D.countries[cur],thisM=new Date().toISOString().slice(0,7);
+  const full=c.months.map(m=>m[0]).filter(m=>m<thisM).reverse();
+  $('#rm').innerHTML=full.map(m=>`<option value="${esc(m)}">${esc(mName(m))}</option>`).join('');
+  const show=()=>{const r=buildReport(cur,$('#rm').value);
+    $('#rep').innerHTML=`<h3>${esc(r.title)}</h3><ul>${r.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><h4>כותרות נבחרות</h4><ol>${r.picks.map(it=>`<li>${esc(it.t)} <small>${esc(it.s)}, ${esc(dFmt(it.d))}</small></li>`).join('')}</ol>`;
+    $('#copied').textContent=''};
+  $('#rm').onchange=show;show();
+  $('#rcopy').onclick=async()=>{const r=buildReport(cur,$('#rm').value);
+    const txt=[r.title,'',...r.lines.map(l=>'• '+l),'','כותרות נבחרות:',...r.picks.map((it,i)=>`${i+1}. ${it.t} (${it.s}, ${dFmt(it.d)})`)].join('\n');
+    try{await navigator.clipboard.writeText(txt);$('#copied').textContent='הדוח הועתק'}catch(e){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents($('#rep'));sel.removeAllRanges();sel.addRange(rg);$('#copied').textContent='סימנתי את הדוח, אפשר להעתיק עם Ctrl+C'}};
+}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(url);return r.json()}
+
+(async()=>{
+  try{
+    D=await getJSON('data/dashboard.json');
+    const keys=Object.keys(D.countries);
+    $('#nav').innerHTML=keys.map(k=>`<button type="button" data-k="${esc(k)}">${esc(D.countries[k].name)}</button>`).join('');
+    await Promise.all(keys.map(async k=>{items[k]=await getJSON(`data/items-${k}.json`)}));
+    $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
+    const pick=()=>{const h=location.hash.slice(1);render(keys.includes(h)?h:keys[0]);scrollTo(0,0)};
+    addEventListener('hashchange',pick);pick();
+    const drop=keys.map(k=>{const d=D.countries[k].dropped||{};const n=Object.values(d).reduce((a,b)=>a+b,0);return `${D.countries[k].name}: ${n}`}).join(', ');
+    $('#foot').innerHTML=`מקור: כותרות בעברית מ-Google News, נאספו מאז ${esc(dFmt(D.start))} ומתעדכנות כל שעה. עודכן ${esc(D.built)}. רק כותרות וקישורים, בלי תוכן הכתבות. הוסרו כפילויות וכותרות שלא קשורות למדינה (${esc(drop)}). הנושאים וסוג כלי התקשורת נקבעים לפי מילים בכותרת, ולכן יש בהם טעויות קטנות.`;
+  }catch(e){$('#app').innerHTML='<div class="load">לא הצלחתי לטעון את הנתונים.</div>'}
+})();
+}
+</script>
+</body>
+</html>

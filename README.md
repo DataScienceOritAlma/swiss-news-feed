@@ -7,3 +7,12 @@ Recent Hebrew headlines about Switzerland, collected from Google News RSS into `
 ## Country archives
 
 `countries.py` lists Hebrew search terms per country. Every hourly run, `fetch_countries.py` appends new headlines to `countries/<country>/archive.jsonl`, one JSON object per line. Unlike `feed.json`, the archive only grows. It is raw search output, including noise, and it is filtered at the analysis stage.
+
+## Embassy dashboard
+
+`dashboard/` holds the media-monitoring dashboard for embassies (a demo for Switzerland
+and Hungary, compared with Austria, Czechia and Germany). `python dashboard/analyze.py`
+reads the country archives and writes `dashboard/data/` (not committed). The cloud routine
+runs it once a day and publishes `dashboard/data/*.json` to the dashboard artifact.
+The archives got a one-time year backfill on 16.12.2026 (rows with
+`collected_at: "backfill-2026-12-16"`), month-by-month Google News queries from December 2025.

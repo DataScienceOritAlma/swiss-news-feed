@@ -1,4 +1,6 @@
-.wrangler/
-node_modules/
 .dev.vars
+.wrangler/
+__pycache__/
+dashboard/data/
 enrich.py
+node_modules/
