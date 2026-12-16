@@ -97,7 +97,7 @@ footer{padding:22px 0 40px;color:var(--sub);font-size:14px}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand">ניטור תקשורת<small>דשבורד לשגרירויות · גרסת הדגמה</small></div>
+  <div class="brand">ניטור תקשורת<small>גרסת הדגמה</small></div>
   <nav id="nav" aria-label="בחירת מדינה"></nav>
 </div></header>
 
@@ -329,7 +329,7 @@ async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(ur
   try{
     D=await getJSON('data/dashboard.json');
     const keys=Object.keys(D.countries);
-    $('#nav').innerHTML=keys.map(k=>`<button type="button" data-k="${esc(k)}">${esc(D.countries[k].name)}</button>`).join('');
+    if(keys.length>1)$('#nav').innerHTML=keys.map(k=>`<button type="button" data-k="${esc(k)}">${esc(D.countries[k].name)}</button>`).join('');
     await Promise.all(keys.map(async k=>{items[k]=await getJSON(`data/items-${k}.json`)}));
     $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
     const pick=()=>{const h=location.hash.slice(1);render(keys.includes(h)?h:keys[0]);scrollTo(0,0)};

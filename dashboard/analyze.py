@@ -1,7 +1,7 @@
 """Build the embassy media-monitoring dashboard data from the country archives.
 
 Reads ../countries/<country>/archive.jsonl (hourly collection + a one-time year backfill)
-and writes data/dashboard.json and data/items-<country>.json next to this file.
+and writes data/<country>/dashboard.json + items-<country>.json next to this file,\none folder per embassy page.
 Rules, not a model: topics and outlet types come from the keyword lists below,
 so every number can be traced back. Run from anywhere: python dashboard/analyze.py
 """
@@ -240,16 +240,17 @@ def summarize(all_items):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    out = {"built": israel_now().strftime("%Y-%m-%d %H:%M"), "start": START, "countries": {}}
-    out["compare"] = {}
+    """One folder per embassy: data/<country>/ holds only that country's dashboard and
+    headlines, plus the monthly counts of its comparison countries (counts only, no headlines)."""
+    built = israel_now().strftime("%Y-%m-%d %H:%M")
     this_month = israel_now().strftime("%Y-%m")
+    compare, dash, all_items = {}, {}, {}
     for c in COUNTRY:
         items, dropped = build(c)
         heads = Counter(it["d"][:7] for it in items if it["h"])
         # full months only: the current month is still running
-        out["compare"][c] = {"name": COUNTRY[c]["name"],
-                             "months": [[m, heads[m]] for m in sorted(heads) if m < this_month]}
+        compare[c] = {"name": COUNTRY[c]["name"],
+                      "months": [[m, heads[m]] for m in sorted(heads) if m < this_month]}
         if COUNTRY[c].get("compare_only"):
             print(c, "compare only:", sum(heads.values()), "headline stories,", dict(dropped))
             continue
@@ -257,15 +258,21 @@ def main():
         s["name"] = COUNTRY[c]["name"]
         s["dropped"] = dict(dropped)
         s["compare"] = [c] + COUNTRY[c]["compare"]
-        out["countries"][c] = s
-        with open(os.path.join(OUT, f"items-{c}.json"), "w", encoding="utf-8") as f:
-            json.dump(sorted(items, key=lambda i: i["d"], reverse=True), f, ensure_ascii=False, separators=(",", ":"))
+        dash[c], all_items[c] = s, items
         print(c, s["total"], "headline stories,", s["body"], "body-only,", s["outlets"], "outlets,",
               "dropped", dict(dropped))
         print("  types", s["types"])
         print("  topics", s["topics"])
-    with open(os.path.join(OUT, "dashboard.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    for c, s in dash.items():
+        folder = os.path.join(OUT, c)
+        os.makedirs(folder, exist_ok=True)
+        out = {"built": built, "start": START, "countries": {c: s},
+               "compare": {k: compare[k] for k in s["compare"]}}
+        with open(os.path.join(folder, "dashboard.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(folder, f"items-{c}.json"), "w", encoding="utf-8") as f:
+            json.dump(sorted(all_items[c], key=lambda i: i["d"], reverse=True), f,
+                      ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":

@@ -12,7 +12,8 @@ Recent Hebrew headlines about Switzerland, collected from Google News RSS into `
 
 `dashboard/` holds the media-monitoring dashboard for embassies (a demo for Switzerland
 and Hungary, compared with Austria, Czechia and Germany). `python dashboard/analyze.py`
-reads the country archives and writes `dashboard/data/` (not committed). The cloud routine
-runs it once a day and publishes `dashboard/data/*.json` to the dashboard artifact.
+reads the country archives and writes `dashboard/data/<country>/` (not committed), one folder
+per embassy page: each embassy sees only its own country (plus monthly counts of its comparison
+countries). The cloud routine runs it once a day and publishes each folder to its own artifact.
 The archives got a one-time year backfill on 16.12.2026 (rows with
 `collected_at: "backfill-2026-12-16"`), month-by-month Google News queries from December 2025.
