@@ -1,6 +1,13 @@
 {
- "pulled_at": "2026-12-23T07:18:10+00:00",
+ "pulled_at": "2026-12-23T08:18:30+00:00",
  "items": [
+  {
+   "title": "\"הבוס שלנו הוא צ'אט GPT\": לעובדים נמאס מהמנהלים שמשתמשים בבינה מלאכותית",
+   "source": "מקור ראשון",
+   "site": "https://www.makorrishon.co.il",
+   "date": "2026-12-23T05:52:03+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5BdkJMSC1yRXI2MW4wYmliSnIxSVF0ZHhaUEZQVERkdDRvVF9nN3Zic1ZrSE9XbEpzdnFFZ3JjRkZTTC1vd1laazNKblFmR3NDMmRPdnd0WDNHUTNKZG1hb2ZrSk10enlN?oc=5"
+  },
   {
    "title": "107 מיליארד דולר נזקים: למה המשקיעים צריכים לחשוש ממניות הביטוח?",
    "source": "אייס",
@@ -51,13 +58,6 @@
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SSzBBYTRQeG9rdzZwcjcwWXJTUS1JSDVtRkRIdmJlOWdJV2Y4aXpxbk9xQloxRDFmekdYT1BKczlqbXl4eGFqMzhORGl0bEw3OU43WWhBS2R0X09CRzRaWXFReXM1X3BNR2U3aFo0SXI3UnZG?oc=5"
   },
   {
-   "title": "הבוגאטי היקרה בעולם נמכרה: זהות הרוכש נשארה בסוד",
-   "source": "C14",
-   "site": "https://www.c14.co.il",
-   "date": "2026-12-22T11:54:38+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBiSmFYWEs3dGp4SXZPMElTYVJWNVFGQW5LSnI4OW5Pd1JvcGpqR1M5WUFZSHFkUnlHTzNmZi1LME13LUFfTE5HRlNKT1RYdw?oc=5"
-  },
-  {
    "title": "קורס אנגלית למתחילים למבוגרים בחוויות שוויץ רחובות החדשה יחל ב־4.1.2027: שמונה מפגשים בימי שני בבוקר בעלות 300 ש״ח",
    "source": "BE106",
    "site": "https://www.be106.net",
@@ -93,13 +93,6 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FMklxNnhabHl4TVNWREVOa3lZbl91VnZPeFlqYkdaaWZOaThCdlYtdWh5MGp2NERGc1RlTUtidmtmUl9EN3I1MVNqdDFEZ0xISkZHbUtTVkd0RzNscmQ5TTVGTVdEV1FSRVVhNUV3?oc=5"
   },
   {
-   "title": "בעקבות הזמן האבוד: תעלומת שעון היד הראשון בהיסטוריה.",
-   "source": "YNET",
-   "site": "https://www.ynet.co.il",
-   "date": "2026-12-22T04:45:02+00:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2WDBaR2tGQzdMU1hpSWJiSEpCUjJlaFNCa0gyQVRtajc3RHpuU201NGhwTmJaZlRGNmhyVktLY0xmYzZ6b3RlcVFIXzNYMUdNMklUdjM2UHVwSzZBRndYUGt3OEtoM0ZQYmZfcVVCRzU?oc=5"
-  },
-  {
    "title": "\"תרגיל אדיר. סוקלר חלוץ שמזכיר את קבאני\"",
    "source": "Sport5",
    "site": "https://www.sport5.co.il",
@@ -119,6 +112,13 @@
    "site": "https://www.be106.net",
    "date": "2026-12-21T18:57:27+00:00",
    "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9BV2pCVjFUclNGdmw4QXlRand6YUhyNXoyNjZNSVYtX0dNSzZCZFRyOGlWZS1KdG9GTHYyU2NhWDB4emFTU2lj?oc=5"
+  },
+  {
+   "title": "בעקבות הזמן האבוד: תעלומת שעון היד הראשון בהיסטוריה.",
+   "source": "YNET",
+   "site": "https://www.ynet.co.il",
+   "date": "2026-12-21T18:45:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2WDBaR2tGQzdMU1hpSWJiSEpCUjJlaFNCa0gyQVRtajc3RHpuU201NGhwTmJaZlRGNmhyVktLY0xmYzZ6b3RlcVFIXzNYMUdNMklUdjM2UHVwSzZBRndYUGt3OEtoM0ZQYmZfcVVCRzU?oc=5"
   },
   {
    "title": "גמר או כלום: האולטימטום של ריאל מדריד לקראת המונדיאל",
