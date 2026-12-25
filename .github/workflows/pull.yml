@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['fetch.py', 'fetch_countries.py', 'countries.py', '.github/workflows/pull.yml']
+    paths: ['fetch.py', 'fetch_countries.py', 'countries.py', 'resolve_link.py', '.github/workflows/pull.yml']
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Pull headlines

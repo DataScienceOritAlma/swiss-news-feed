@@ -191,7 +191,7 @@ def build(country):
         if sport and "ספורט" not in tps:
             tps = ["ספורט"] + [p for p in tps if p != "אחר"]
         items.append({
-            "t": t, "s": src, "d": d.date().isoformat(), "l": x["link"],
+            "t": t, "s": src, "d": d.date().isoformat(), "l": x.get("url") or x["link"],
             "h": mentions(t, cfg["terms"]),            # country named in the headline
             "il": "ישראל" in t or "ישראלי" in t or "נתניהו" in t,
             "tp": tps, "ty": outlet_type(src, x.get("site", "")),

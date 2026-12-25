@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+from resolve_link import fill
+
 WINDOW = "when:3d"
 QUERIES = [
     "שווייץ", "שוויץ",
@@ -83,6 +85,20 @@ def collect():
                            "date": date.isoformat(), "link": link}
     if not found:
         sys.exit("No headlines found; keeping the previous feed.json")
+    # Direct article links: reuse the ones found in earlier runs, resolve the new ones.
+    try:
+        with open("feed.json", encoding="utf-8") as f:
+            known = {x["link"]: x for x in json.load(f)["items"] if "url" in x}
+    except Exception:
+        known = {}
+    for link, x in found.items():
+        if link in known:
+            x["url"] = known[link]["url"]
+            if known[link].get("url_tries"):
+                x["url_tries"] = known[link]["url_tries"]
+    rows = sorted(found.values(), key=lambda x: x["date"], reverse=True)
+    ok, tried = fill(rows, time.monotonic() + 240)
+    print(f"direct links: {ok}/{tried} resolved, {sum(1 for x in rows if x.get('url'))}/{len(rows)} have one")
     out = {"pulled_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "items": sorted(found.values(), key=lambda x: x["date"], reverse=True)}
     with open("feed.json", "w", encoding="utf-8", newline="\n") as f:

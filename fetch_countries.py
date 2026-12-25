@@ -12,6 +12,9 @@ from email.utils import parsedate_to_datetime
 
 from countries import COUNTRIES
 from fetch import DROP_SITES, fetch
+from resolve_link import fill
+
+LINK_BUDGET = 600     # seconds per run spent turning Google links into direct ones
 
 
 def pull(name, queries):
@@ -59,8 +62,34 @@ def main():
                 f.write(json.dumps({**x, "collected_at": now}, ensure_ascii=False) + "\n")
         print(f"{name}: {len(found)} found, {len(new)} new, {len(seen) + len(new)} in archive")
         time.sleep(4)
+    add_direct_links()
     if len(failed) == len(COUNTRIES):
         sys.exit("All countries failed this run")
+
+
+def add_direct_links():
+    """Give archive rows their direct article link, newest first, Switzerland and Hungary
+    first (they have live embassy pages). Old rows are done a little every run."""
+    deadline = time.monotonic() + LINK_BUDGET
+    order = ["switzerland", "hungary"] + [c for c in COUNTRIES if c not in ("switzerland", "hungary")]
+    for name in order:
+        path = os.path.join("countries", name, "archive.jsonl")
+        if not os.path.exists(path) or time.monotonic() > deadline:
+            continue
+        with open(path, encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+        todo = sorted((r for r in rows if not r.get("url")), key=lambda r: r["date"], reverse=True)
+        if not todo:
+            continue
+        ok, tried = fill(todo, deadline)
+        if tried or ok:
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                for r in rows:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            os.replace(tmp, path)
+        left = sum(1 for r in rows if not r.get("url"))
+        print(f"{name}: direct links {ok}/{tried} resolved this run, {left} rows still without one")
 
 
 if __name__ == "__main__":
