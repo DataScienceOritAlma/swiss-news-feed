@@ -1,5 +1,5 @@
 {
- "pulled_at": "2027-01-01T11:18:05+00:00",
+ "pulled_at": "2027-01-01T12:18:07+00:00",
  "items": [
   {
    "title": "יוקר המשחק: מנוי הפלייסטיישן בישראל היקר ביותר מבין 66 מדינות",
@@ -8,6 +8,14 @@
    "date": "2027-01-01T09:42:51+00:00",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9uclktRzJsRnoxN1JJcm9Xd0FTY2E3RUtldURpYnNRLUdjU2VzY1dVMllucVBiQXVtYXFhNFFCQ2NnUEpWN1I5T1BZYkVrQVdOdENGdkh3ZGhNaVFkOGNiOQ?oc=5",
    "url": "https://www.ice.co.il/research/news/article/1143550"
+  },
+  {
+   "title": "סדנת NLP מתקדמת בהנחיית גלי טוויזר תיפתח ב-3.1.2027 במרכז חוויות שוויץ רחובות החדשה: תשעה מפגשים בעלות 450 שקלים",
+   "source": "BE106",
+   "site": "https://www.be106.net",
+   "date": "2027-01-01T09:05:32+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1nREJVWkF1RVZ2N2Vic2pBeVVKOFk4MDJsY18yV0p6ejR2RC1rN3hhOU12TEpiYzVwSDI3NlZEYTktY3JaUm5z?oc=5",
+   "url": "https://www.be106.net/233/170690"
   },
   {
    "title": "ניצלו מהשריפה שגבתה 41 קורבנות והתאהבו במחלקת הכוויות",
@@ -128,14 +136,6 @@
    "date": "2026-12-29T13:49:49+00:00",
    "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBYYi1xT3BKTmtfZUR1Y3o1RmVKVW1Bckt0OGlKOWFZTTFkVF9pSGtBTXkyUWFyak9jM3phcFhuWE8tdE4tb1VV?oc=5",
    "url": "https://www.be106.net/233/170338"
-  },
-  {
-   "title": "\"הצרצר מנגן ושר\" עם מעיין תלתל במרכז חוויות שוויץ רחובות החדשה ב־29.12.26: לגילאי 3–7, במחיר 40 ש״ח להורה וילד",
-   "source": "BE106",
-   "site": "https://www.be106.net",
-   "date": "2026-12-29T12:14:49+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5BVVAwTGs5LTUzOGd3VUc4Mm16NDRUbElMQlFlaUY4bHlRLVNnb18yUWtyam5fRHBxRE9YOXEtR2hhOTdwa1pB?oc=5",
-   "url": "https://www.be106.net/233/170335"
   }
  ]
 }
